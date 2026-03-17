@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Andrés Lindarte</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2d3748; --accent: #3182ce; --text: #1a202c; --bg: #ffffff; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.3; color: var(--text); background: #f0f2f5; padding: 20px; }
+        
+        /* Controles de la interfaz */
+        .controls { text-align: center; margin-bottom: 20px; display: flex; justify-content: center; gap: 10px; position: sticky; top: 10px; z-index: 100; }
+        button { padding: 10px 20px; cursor: pointer; border: none; border-radius: 6px; font-weight: 600; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .btn-lang { background: var(--accent); color: white; }
+        .btn-download { background: #2f855a; color: white; }
+        button:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .cv-page { width: 210mm; min-height: 297mm; margin: 0 auto; background: var(--bg); padding: 10mm 15mm; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        header { border-bottom: 2px solid var(--accent); padding-bottom: 8px; margin-bottom: 12px; }
+        h1 { font-size: 20pt; color: var(--primary); text-transform: uppercase; }
+        .subtitle { font-size: 10.5pt; color: var(--accent); font-weight: 600; margin-top: 2px; }
+        .contact { font-size: 8.5pt; margin-top: 4px; color: #4a5568; }
+        section { margin-bottom: 10px; }
+        h2 { font-size: 11.5pt; color: var(--primary); border-bottom: 1px solid #edf2f7; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .exp-item { margin-bottom: 8px; page-break-inside: avoid; }
+        .item-header { display: flex; justify-content: space-between; font-weight: 700; font-size: 9.5pt; color: var(--primary); }
+        .item-sub { font-style: italic; color: #4a5568; font-size: 8.5pt; margin-bottom: 2px; }
+        ul { margin-left: 16px; font-size: 8.5pt; color: #2d3748; }
+        li { margin-bottom: 1px; }
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 8.5pt; }
+
+        @media print {
+            body { padding: 0; background: none; }
+            .cv-page { box-shadow: none; margin: 0; width: 100%; padding: 10mm; }
+            .controls { display: none !important; }
+            @page { size: A4; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button class="btn-lang" onclick="toggleLang()" id="langBtn">English Version</button>
+        <button class="btn-download" onclick="downloadPDF()" id="pdfBtn">Descargar PDF</button>
+    </div>
+    <div class="cv-page" id="content"></div>
+
+    <script>
+        let lang = 'es';
+        const data = {
+            es: {
+                btnTxt: "English Version",
+                pdfTxt: "Descargar PDF",
+                name: "ANDRÉS LINDARTE",
+                title: "Ingeniero Multimedia | Especialista en Gerencia de Proyectos | Analista Big Data",
+                contact: "Bogotá, Colombia • andresjesus28@gmail.com • (+57) 3225266495",
+                intro: "Ingeniero Multimedia y Magíster en Big Data con sólida trayectoria en auditoría TI, consultoría estratégica de IA y gestión de infraestructura cloud. Experto en la estructuración de políticas públicas, arquitectura de datos y supervisión de proyectos de transformación digital a escala nacional.",
+                sections: ["Perfil Profesional", "Experiencia Laboral", "Habilidades Técnicas", "Educación"],
+                jobs: [
+                    { role: "Consultor de IA y Transformación Digital", co: "Ministerio de Ciencia, Tecnología e Innovación", date: "Agosto 2025 - Presente", tasks: ["Supervisión estratégica de proyectos de integración de IA y evaluación de pertinencia técnica.","Consultoría a entidades públicas y privadas en estructuración y arquitectura de proyectos de IA.","Estructuración de documentos técnicos, guías y herramientas para el futuro Proyecto de Ley de IA en Colombia.","Diseño e implementación de políticas públicas en CTeI con enfoque en tecnologías emergentes."] },
+                    { role: "Auditor de TI", co: "Contraloría de Bogotá", date: "Julio 2025 - Diciembre 2025", tasks: ["Verificación técnica del servicio y evaluación del cumplimiento de ANS contractuales.","Análisis de indicadores de desempeño y gestión de riesgos técnicos y contractuales.","Elaboración de informes de auditoría con hallazgos para la toma de decisiones estratégicas."] },
+                    { role: "Webmaster e Ingeniero en la Nube", co: "Cámara de Representantes de Colombia", date: "Enero 2023 - Diciembre 2023", tasks: ["Gestión del sitio web oficial e integración de modelos SaaS (AWS) para sistemas internos.","Mantenimiento y actualización de infraestructura de servidores web."] },
+                    { role: "Gerente de Proyectos y Consultor TI", co: "Cámara de Representantes de Colombia", date: "Enero 2021 - Diciembre 2022", tasks: ["Investigación y desarrollo de anteproyectos para modernización del sistema de debates.","Supervisión del cronograma y coordinación de equipos interdisciplinarios."] },
+                    { role: "Consultor IT Contratación", co: "Unidad de Restitución de Tierras", date: "Julio 2022 - Diciembre 2022", tasks: ["Análisis de riesgos en adquisiciones contractuales y digitalización de bases de datos de contratos."] },
+                    { role: "Ingeniero TI Helpdesk", co: "Cámara de Representantes de Colombia", date: "Noviembre 2020 - Diciembre 2021", tasks: ["Implementación de soluciones de audio/video para sesiones de votación remotas.","Parametrización de aplicaciones web para optimización de herramientas de colaboración."] },
+                    { role: "Especialista en Visualización de Datos", co: "Gobernación de Norte de Santander", date: "Agosto 2020 - Diciembre 2020", tasks: ["Procesamiento de datos y aplicación de modelos predictivos para informes de crecimiento regional.","Uso de técnicas matemáticas para informar la toma de decisiones estratégicas."] },
+                    { role: "Diseñador de Interfaz de Usuario (UI)", co: "ASSEUM", date: "Octubre 2018 - Enero 2019", tasks: ["Diseño responsivo de interfaces para objetos virtuales de aprendizaje y pruebas de usabilidad."] }
+                ],
+                edu: ["Máster en Big Data e Inteligencia de Negocio - EUDE Business School, España","Especialización en Gerencia de Proyectos TIC - Universidad del Rosario","Ingeniería en Multimedia - Universidad Militar Nueva Granada"],
+                skills: [["Software:", "Python, SQL, Azure, AWS, ADOBE Suite, Jira, HTML5"],["IA & Datos:", "Arquitectura de IA, Modelos Predictivos, Big Data, Visualización"],["Gestión:", "Metodologías Ágiles, Políticas Públicas TIC, Gestión de Equipos"],["Idiomas:", "Español (Nativo), Inglés (Fluido)"]]
+            },
+            en: {
+                btnTxt: "Versión Español",
+                pdfTxt: "Download PDF",
+                name: "ANDRÉS LINDARTE",
+                title: "Multimedia Engineer | Project Management Specialist | Big Data Analyst",
+                contact: "Bogota, Colombia • andresjesus28@gmail.com • (+57) 3225266495",
+                intro: "Multimedia Engineer and Master in Big Data with a solid background in IT auditing, strategic AI consulting, and cloud infrastructure management. Expert in public policy structuring, data architecture, and oversight of national digital transformation projects.",
+                sections: ["Professional Summary", "Work Experience", "Technical Skills", "Education"],
+                jobs: [
+                    { role: "AI & Digital Transformation Consultant", co: "Ministry of Science, Technology, and Innovation", date: "August 2025 - Present", tasks: ["Strategic oversight of AI integration projects and technical relevance assessment.","Consulting for public and private entities on AI project structuring and architecture.","Structuring technical documents, guides, and tools for Colombia's future AI Bill.","Design and implementation of public policies in STI focusing on emerging technologies."] },
+                    { role: "IT Auditor", co: "Comptroller’s Office of Bogota", date: "July 2025 - December 2025", tasks: ["Technical service verification and assessment of contractual SLA compliance.","Performance indicator analysis and management of technical and contractual risks.","Preparation of audit reports with findings for strategic decision-making."] },
+                    { role: "Webmaster & Cloud Engineer", co: "House of Representatives of Colombia", date: "January 2023 - December 2023", tasks: ["Official website management and SaaS (AWS) integration for internal systems.","Maintenance and updates of web server infrastructure."] },
+                    { role: "Project Manager & IT Consultant", co: "House of Representatives of Colombia", date: "January 2021 - December 2022", tasks: ["R&D for modernization projects of the debate system.","Schedule supervision and coordination of interdisciplinary teams."] },
+                    { role: "IT Procurement Consultant", co: "Land Restitution Unit", date: "July 2022 - December 2022", tasks: ["Risk analysis in contractual acquisitions and digitization of contract databases."] },
+                    { role: "IT Helpdesk Engineer", co: "House of Representatives of Colombia", date: "November 2020 - December 2021", tasks: ["Implementation of audio/video solutions for remote voting sessions.","Web application parameterization for collaboration tool optimization."] },
+                    { role: "Data Visualization Specialist", co: "Government of Norte de Santander", date: "August 2020 - December 2020", tasks: ["Data processing and predictive modeling for regional growth reports.","Use of mathematical techniques to inform strategic decision-making."] },
+                    { role: "UI Designer", co: "ASSEUM", date: "October 2018 - January 2019", tasks: ["Responsive interface design for virtual learning objects and usability testing."] }
+                ],
+                edu: ["Master in Big Data and Business Intelligence - EUDE Business School, Spain","Specialization in ICT Project Management - Universidad del Rosario","Multimedia Engineering - Universidad Militar Nueva Granada"],
+                skills: [["Software:", "Python, SQL, Azure, AWS, ADOBE Suite, Jira, HTML5"],["AI & Data:", "AI Architecture, Predictive Modeling, Big Data, Visualization"],["Management:", "Agile Methodologies, ICT Public Policy, Team Leadership"],["Languages:", "Spanish (Native), English (Fluent)"]]
+            }
+        };
+
+        function render() {
+            const d = data[lang];
+            document.getElementById('langBtn').innerText = d.btnTxt;
+            document.getElementById('pdfBtn').innerText = d.pdfTxt;
+            document.getElementById('content').innerHTML = `
+                <header>
+                    <h1>${d.name}</h1>
+                    <div class="subtitle">${d.title}</div>
+                    <div class="contact">${d.contact}</div>
+                </header>
+                <section>
+                    <h2>${d.sections[0]}</h2>
+                    <p style="font-size: 8.5pt;">${d.intro}</p>
+                </section>
+                <section>
+                    <h2>${d.sections[1]}</h2>
+                    ${d.jobs.map(j => `
+                        <div class="exp-item">
+                            <div class="item-header"><span>${j.role}</span><span>${j.date}</span></div>
+                            <div class="item-sub">${j.co}</div>
+                            <ul>${j.tasks.map(t => `<li>${t}</li>`).join('')}</ul>
+                        </div>
+                    `).join('')}
+                </section>
+                <section>
+                    <h2>${d.sections[2]}</h2>
+                    <div class="skills-grid">
+                        ${d.skills.map(s => `<div><strong>${s[0]}</strong> ${s[1]}</div>`).join('')}
+                    </div>
+                </section>
+                <section>
+                    <h2>${d.sections[3]}</h2>
+                    <ul>${d.edu.map(e => `<li>${e}</li>`).join('')}</ul>
+                </section>
+            `;
+        }
+        
+        function toggleLang() { lang = lang === 'es' ? 'en' : 'es'; render(); }
+        
+        function downloadPDF() {
+            window.print();
+        }
+        
+        render();
+    </script>
+</body>
+</html>
